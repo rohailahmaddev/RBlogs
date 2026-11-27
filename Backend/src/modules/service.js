@@ -67,11 +67,11 @@ export const userRegisterService = async ({
     }
 
     const { unHashedToken, hashedToken, tokenExpiry } = getTemporaryToken()
-    const imageUrl = avatarImage?.url ?? null;
-    const hashedPassword = await hashPassword(password)
-
+    
     let result;
     try {
+        const imageUrl = avatarImage?.url ?? null;
+        const hashedPassword = await hashPassword(password)
         result = await createUser({ name, email, hashedPassword, bio, role, imageUrl, hashedToken, tokenExpiry })
     } catch (error) {
         if (avatarImage?.public_id) {

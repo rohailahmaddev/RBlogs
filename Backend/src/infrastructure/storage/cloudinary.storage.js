@@ -1,6 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import streamifier from "streamifier";
 import { env } from "../../config/env.js";
+import { ApiError } from "../../utils/ApiError.js";
 
 
 const UPLOAD_TIMEOUT = 30000;
@@ -91,6 +92,6 @@ export const deleteFromCloudinary = async (publicId) => {
     return result;
   } catch (error) {
     console.error("Cloudinary delete failed:", error);
-    return null;
+    throw new ApiError(500, "Failed to delete image.") ;
   }
 };

@@ -19,11 +19,12 @@ app.use(cookieParser())
 
 //API
 
-import router from "./routes/index.route.js"
+import authRouter from "./routes/auth.route.js"
+import postRouter from "./routes/post.route.js"
 import { errorHandler } from "./middleware/errorHandler.middleware.js";
 
-app.use("/api/v1/users", router)
-app.use("/api/v1/posts",router)
+app.use("/api/v1/users", authRouter);
+app.use("/api/v1/posts",postRouter);
 
 app.use(errorHandler)
 export default app;

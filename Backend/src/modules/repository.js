@@ -134,7 +134,7 @@ export const getBlogById = async(id) => {
 }
 
 export const createBlogs = async({ userId, title, slug, content, coverImage, categoryId, status, read_time, excerpt, imagePublicId }) => {
-    await prisma.posts.create({
+    return await prisma.posts.create({
             data:{
             author_id:userId,
             category_id:categoryId,
