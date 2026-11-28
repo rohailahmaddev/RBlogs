@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "./AuthLayout";
 import { Field, PasswordField, SubmitButton, SocialButtons, FormError } from "./FormParts";
 import { MailIcon, LockIcon } from "./icons";
 import { useSearchParams } from "react-router-dom";
 import {toast} from "sonner";
+import { loginUser } from "../../api/blogServices";
+import { useEffect, useState } from "react";
 
 
 export default function Login() {
@@ -15,11 +16,11 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const [params] = useSearchParams();
 
-    useEffect(() => {
-      const v = params.get("verified");
-      if (v === "true") toast.success("Email verified! You can log in now.");
-      if (v === "false") toast.error("Verification link is invalid or expired.");
-    }, [params]);
+  useEffect(() => {
+    const v = params.get("verified");
+    if (v === "true") toast.success("Email verified! You can log in now.");
+    if (v === "false") toast.error("Verification link is invalid or expired.");
+  }, [params]);
 
   const onChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -44,14 +45,16 @@ export default function Login() {
     setLoading(true);
     try {
       // TODO: point this at your Express route
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email: form.email, password: form.password, remember: form.remember }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.message || "Email or password is incorrect.");
+      // const res = await fetch("/api/auth/login", {
+      //   method: "POST",
+      //   headers: { "Content-Type": "application/json" },
+      //   credentials: "include",
+      //   body: JSON.stringify({ email: form.email, password: form.password, remember: form.remember }),
+      // });
+      const res = await loginUser(form)
+      console.log(res)
+      // const data = await res.json().catch(() => ({}));
+      // if (!res?.ok) throw new Error(data?.message || "Email or password is incorrect.");
       // store token / user in your auth context here
       navigate("/");
     } catch (err) {
@@ -75,7 +78,7 @@ export default function Login() {
       }
     >
       <form onSubmit={onSubmit} noValidate className="space-y-5">
-        <FormError message={serverError} />
+        {/* <FormError message={serverError} /> */}
 
         <Field
           id="email" name="email" type="email" label="Email" icon={MailIcon}

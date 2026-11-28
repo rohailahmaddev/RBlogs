@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "./AuthLayout";
 import { Field, PasswordField, SubmitButton, SocialButtons, FormError, RoleField } from "./FormParts";
-import { MailIcon, LockIcon, UserIcon, AtIcon, AlertIcon } from "./Icons";
+import { MailIcon, LockIcon, UserIcon, AtIcon, AlertIcon } from "./icons";
 import { registerUser } from "../../api/blogServices";
 
 
@@ -57,7 +57,7 @@ export default function RegisterComp() {
     setLoading(true);
     try {
       const res = await registerUser(form);
-      if (!res.ok) throw new Error(data.message || "Could not create your account. Try again.");
+      // if (!res?.ok) throw new Error(data.message || "Could not create your account. Try again.");
       navigate("/login");
     } catch (err) {
       console.log(err)

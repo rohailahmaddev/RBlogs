@@ -34,3 +34,33 @@ export const registerUser = async(form) => {
     );
     return res.data;
 }
+export const loginUser = async(form) => {
+    const res = await api.post(
+      "/users/login",
+      {
+        email: form.email,
+        password: form.password,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        withCredentials: true,
+      }
+    );
+    return res.data;
+}
+
+export const getUser = async() => {
+    const res = await api.get(
+      "/users/user",
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        withCredentials: true,
+      }
+    );
+    return res.data.data;
+}
+

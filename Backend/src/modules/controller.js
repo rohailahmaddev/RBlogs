@@ -3,7 +3,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { listPostsQuerySchema } from "../validator/post.validations.js";
-import { addBlogPostService, deleteBlogPostService, forgotPasswordService, getBlogByIdService, getBlogCategoriesService, getBlogsService, getRelatedPostService, loginUserService, logoutUserService, resendVerificationEmailService, resetPasswordService, updateBlogPostService, userRegisterService, verifyEmailService } from "./service.js";
+import { addBlogPostService, deleteBlogPostService, forgotPasswordService, getBlogByIdService, getBlogCategoriesService, getBlogsService, getRelatedPostService, getUserService, loginUserService, logoutUserService, resendVerificationEmailService, resetPasswordService, updateBlogPostService, userRegisterService, verifyEmailService } from "./service.js";
 
 export const registerUserController = asyncHandler(async (req, res) => {
     const { name, email, password, bio, role } = req.body;
@@ -183,4 +183,15 @@ export const getRelatedPostController = asyncHandler(async(req, res) => {
   return res.status(200).json(
     new ApiResponse(200, "Related posts fetched successfully",relatedPosts)
   );
+})
+
+
+//user
+export const getUserController = asyncHandler(async(req, res) => {
+    const user = req?.user;
+    const loggedInUser = await getUserService({userId:user?.id})
+
+    return res
+    .status(200)
+    .json(new ApiResponse(200, "User fetched successfully.", loggedInUser))
 })

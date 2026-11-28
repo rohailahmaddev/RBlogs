@@ -3,7 +3,7 @@ import { Router } from "express"
 import { verifyJWT, verifyAdmin, authorizeRole, optionalAuth } from "../middleware/auth.middleware.js"
 import upload from "../middleware/multer.middleware.js";
 import { forgotPasswordSchema, loginSchema, registerSchema, resendVerificationEmailSchema, resetPasswordSchema } from "../validator/auth.validations.js";
-import { forgotPasswordController, loginUserController, logoutUserController, registerUserController, resendVerificationEmailController, resetPasswordController, verifyEmailController } from "../modules/controller.js";
+import { forgotPasswordController, getUserController, loginUserController, logoutUserController, registerUserController, resendVerificationEmailController, resetPasswordController, verifyEmailController } from "../modules/controller.js";
 import { validateSchema } from "../middleware/validate.middleware.js";
 import { ROLES } from "../utils/contants.js";
 
@@ -42,6 +42,11 @@ router.route("/forgot-password").get(
 router.route("/reset-password/:token").post(
   validateSchema(resetPasswordSchema),
   resetPasswordController
+)
+
+router.route("/user").get(
+  verifyJWT,
+  getUserController
 )
 
 

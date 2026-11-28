@@ -2,6 +2,8 @@ import { Link, NavLink } from "react-router-dom";
 import { DesktopLink } from "../ui/DestopMenu"
 import { Logo } from "../ui/Logo"
 import ThemeToggle from "../ui/ToggleTheme";
+import { UserAvatar } from "../ui/UserAvatar";
+import { useAuth } from "../hooks/useAuth";
 
 const NAV_LINKS = [
   { label: "Home", to: "/" },
@@ -11,7 +13,9 @@ const NAV_LINKS = [
   { label: "Contact", to: "/contact" },
 ];
 
-export const Navbar = ({open,setOpen}) => {
+export const Navbar = ({ open, setOpen }) => {
+  const { user: userData } = useAuth();
+  const user = userData?.data;
   return (
     <>
       <nav
@@ -32,16 +36,29 @@ export const Navbar = ({open,setOpen}) => {
         <div className="flex items-center gap-2 sm:gap-3">
           <ThemeToggle />
 
-          <Link
-            to="/register"
-            className="hidden rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25
-              transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95
-              focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
-              focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 sm:inline-flex"
-          >
-            Sign up
-          </Link>
-          <Link
+          {user ? (
+            <Link
+              to="/profile"
+              className="hidden items-center gap-2 rounded-full border border-slate-200 py-1 pl-1 pr-4
+      transition hover:border-blue-300 dark:border-slate-700 dark:hover:border-blue-500 sm:inline-flex"
+            >
+              <UserAvatar name={user.full_name} avatarUrl={user.avatar_url} />
+              <span className="max-w-[120px] truncate text-sm font-medium text-slate-700 dark:text-slate-200">
+                {user?.full_name}
+              </span>
+            </Link>
+          ) : (
+            <Link
+              to="/login"
+              className="hidden rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25
+      transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+      focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 sm:inline-flex"
+            >
+              Sign in
+            </Link>
+          )}
+          {/* <Link
             to="/write"
             className="hidden rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25
               transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95
@@ -49,7 +66,7 @@ export const Navbar = ({open,setOpen}) => {
               focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 sm:inline-flex"
           >
             Write a post
-          </Link>
+          </Link> */}
 
           <button
             type="button"
@@ -105,16 +122,7 @@ export const Navbar = ({open,setOpen}) => {
                 </NavLink>
               </li>
             ))}
-            <li className="pt-2 sm:hidden">
-              <Link
-                to="/write"
-                tabIndex={open ? 0 : -1}
-                className="block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
-              >
-                Sign up
-              </Link>
-            </li>
-            <li className="pt-2 sm:hidden">
+            {/* <li className="pt-2 sm:hidden">
               <Link
                 to="/write"
                 tabIndex={open ? 0 : -1}
@@ -122,6 +130,26 @@ export const Navbar = ({open,setOpen}) => {
               >
                 Write a post
               </Link>
+            </li> */}
+            <li className="pt-2 sm:hidden">
+              {user ? (
+                <Link
+                  to="/profile"
+                  tabIndex={open ? 0 : -1}
+                  className="flex items-center gap-3 rounded-xl bg-slate-100 px-4 py-3 dark:bg-slate-800"
+                >
+                  <UserAvatar name={user?.full_name} avatarUrl={user.avatar_url} />
+                  <span className="truncate font-medium text-slate-800 dark:text-slate-100">{user?.full_name}</span>
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  tabIndex={open ? 0 : -1}
+                  className="block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
+                >
+                  Sign in
+                </Link>
+              )}
             </li>
           </ul>
         </div>

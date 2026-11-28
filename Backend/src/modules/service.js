@@ -7,7 +7,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { comparePassword, createSlug, extractText, generateExcerpt, getAccessAndRefreshToken, getErrorMessage, hashPassword, hashToken, isDuplicateError } from "../utils/helper.js";
 import { getTemporaryToken } from "../utils/jwt.js";
 import { ROLES, SELF_REGISTER_ROLES } from "../utils/contants.js";
-import { clearForgotPasswordToken, createBlogs, createUser, deleteBlogPost, getAllCategories, getBlogById, getBlogs, getCategory, getRelatedPosts, getUserByEmailRepo, getUserByResetPasswordToken, logoutUser, updateBlogById, updateForgotPasswordToken, updateUserPasswordById, updateVerificationEmailTokenRepo, verifyEmailRepo } from "./repository.js";
+import { clearForgotPasswordToken, createBlogs, createUser, deleteBlogPost, getAllCategories, getBlogById, getBlogs, getCategory, getRelatedPosts, getUserByEmailRepo, getUserById, getUserByResetPasswordToken, logoutUser, updateBlogById, updateForgotPasswordToken, updateUserPasswordById, updateVerificationEmailTokenRepo, verifyEmailRepo } from "./repository.js";
 import { getPlainText, getReadTime, sanitizeContent } from "../utils/sanitizeContent.js";
 
 const sendEmailService = async (user, req) => {
@@ -192,6 +192,8 @@ export const loginUserService = async (email, password, req) => {
         const loggedInUser = {
             full_name: user.name,
             email: user.email,
+            role: user.role,
+            avatar_url:user.avatar_url
         };
 
         return { loggedInUser, cookieOptions, accessToken, refreshToken };
@@ -689,4 +691,37 @@ export const getBlogCategoriesService = async () => {
             "Failed to fetch categories."
         );
     }
+};
+
+export const getUserService = async ({userId}) => {
+    
+  if ( !Number.isSafeInteger(userId) || userId <= 0) {
+      throw new ApiError(400, "Invalid user id.");
+  }
+
+  const user = await getUserById(userId);
+
+  if (!user) {
+    throw new ApiError(404, "User not found.")
+  }
+
+  const loggedInUser = {
+            full_name: user.name,
+            email: user.email,
+            role: user.role,
+            avatar_url:user.avatar_url
+   };
+
+  return loggedInUser;
+};
+
+export const getUserByEmailService = async (email) => {
+
+  const user = await getUserByEmailRepo(email);
+
+  if (!user) {
+    throw new ApiError(404, "User not found.")
+  }
+
+  return user;
 };

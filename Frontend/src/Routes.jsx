@@ -9,6 +9,7 @@ import { Contact } from "./pages/Contact";
 import NotFound from "./components/layout/NotFound";
 import { Register } from "./pages/Register";
 import VerifyEmail from "./components/ui/VerifyEmail";
+import Login from "./components/ui/login";
 
 export const Router = () => {
   const router = createBrowserRouter([
@@ -43,6 +44,10 @@ export const Router = () => {
         {
           path: "/register",
           element: <Register />,
+        },
+        {
+          path: "/login",
+          element: <Login />,
         },
         {
           path:"*",
