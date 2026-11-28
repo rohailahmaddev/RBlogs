@@ -10,7 +10,7 @@ const LINK_GROUPS = [
     links: [
       { label: "Home", to: "/" },
       { label: "Blogs", to: "/blogs" },
-      { label: "Categories", to: "/categories" },
+      // { label: "Categories", to: "/categories" },
       { label: "About", to: "/about" },
       { label: "Contact", to: "/contact" },
     ],
@@ -73,7 +73,7 @@ function FooterLogo() {
       /> */}
       <span className="text-2xl font-extrabold tracking-tight">
         <span className="text-blue-500">R</span>
-        <span className="text-white">Blogs</span>
+        <span className="text-black dark:text-white">Blogs</span>
       </span>
     </Link>
   );
@@ -84,7 +84,7 @@ function BackToTop() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="group cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-sm font-medium text-slate-300 transition hover:border-blue-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+      className="group cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-700 px-4 py-2 text-sm font-medium dark:text-slate-300 text-slate-600 transition hover:border-blue-400 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
     >
       Back to top
       <svg
@@ -108,15 +108,15 @@ function BackToTop() {
 /* ------------------------------------------------------------------ */
 export const Footer = () => {
   const year = new Date().getFullYear();
-
+//   border-slate-800 bg-slate-900
   return (
-    <footer className="border-t border-slate-800 bg-slate-900 text-slate-300 dark:bg-slate-950">
+    <footer className="border-t dark:border-slate-800 bg-white text-slate-600 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 pb-8 pt-14 sm:px-6 lg:px-8 lg:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
           {/* Brand */}
           <div>
             <FooterLogo />
-            <p className="mt-5 max-w-sm leading-relaxed text-slate-400">
+            <p className="mt-5 max-w-sm leading-relaxed text-slate-600">
               Clear, honest writing on web development, design and the craft of
               building things. Read freely, or publish your own post in minutes.
             </p>
@@ -128,7 +128,7 @@ export const Footer = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-300 transition hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-700 text-slate-600 dark:text-slate-300 transition hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-600 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
                   >
                     <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="currentColor" aria-hidden="true">
                       <path d={s.path} />
@@ -152,7 +152,7 @@ export const Footer = () => {
                     <li key={l.to}>
                       <Link
                         to={l.to}
-                        className="text-sm text-slate-400 transition-colors hover:text-white focus:outline-none focus-visible:text-white focus-visible:underline"
+                        className="text-sm dark:text-slate-300  text-slate-600 transition-colors hover:text-slate-700 focus:outline-none focus-visible:text-slate-700 focus-visible:underline"
                       >
                         {l.label}
                       </Link>
@@ -166,7 +166,7 @@ export const Footer = () => {
 
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-slate-800 pt-8 sm:flex-row sm:items-center">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-600 dark:text-slate-300">
             © {year} RBlogs. All rights reserved.
           </p>
           <BackToTop />

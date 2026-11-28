@@ -7,6 +7,8 @@ import { Blogs } from "./pages/Blogs";
 import { BlogDetail } from "./pages/BlogDetail";
 import { Contact } from "./pages/Contact";
 import NotFound from "./components/layout/NotFound";
+import { Register } from "./pages/Register";
+import VerifyEmail from "./components/ui/VerifyEmail";
 
 export const Router = () => {
   const router = createBrowserRouter([
@@ -31,8 +33,16 @@ export const Router = () => {
           element: <BlogDetail />,
         },
         {
+          path: "/verify-email/:token",
+          element: <VerifyEmail />,
+        },
+        {
           path: "/contact",
           element: <Contact />,
+        },
+        {
+          path: "/register",
+          element: <Register />,
         },
         {
           path:"*",

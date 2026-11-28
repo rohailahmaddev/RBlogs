@@ -71,7 +71,7 @@ export default function Hero() {
                     </div>
 
                     {/* Topics */}
-                    <div className="mt-12">
+                    {/*<div className="mt-12">
                         <p className="text-sm text-slate-500 dark:text-slate-400">Popular topics</p>
                         <ul className="mt-3 flex flex-wrap gap-2">
                             {categories.map((t,i) => (
@@ -85,7 +85,7 @@ export default function Hero() {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    </div>*/}
                 </div>
 
                 {/* Visual */}

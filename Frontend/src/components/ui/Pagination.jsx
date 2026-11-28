@@ -21,7 +21,7 @@ export default function Pagination({ page, totalPages, onChange }) {
         type="button"
         onClick={() => onChange(page - 1)}
         disabled={page === 1}
-        className={`${base} gap-1 text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800`}
+        className={`${base} gap-1 text-slate-700  hover:bg-blue-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800`}
       >
         <span aria-hidden="true">←</span>
         <span className="hidden sm:inline cursor-pointer">Previous</span>
@@ -54,9 +54,9 @@ export default function Pagination({ page, totalPages, onChange }) {
         type="button"
         onClick={() => onChange(page + 1)}
         disabled={page === totalPages}
-        className={`${base} gap-1 text-slate-700 hover:bg-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800`}
+        className={`${base} gap-1 text-slate-700  cursor-pointer hover:bg-blue-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-800`}
       >
-        <span className="hidden sm:inline cursor-pointer">Next</span>
+        <span className="hidden sm:inline">Next</span>
         <span className="sr-only sm:hidden">Next page</span>
         <span aria-hidden="true">→</span>
       </button>

@@ -1,3 +1,4 @@
+import { env } from "../config/env.js";
 import { ApiError } from "../utils/ApiError.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
@@ -28,16 +29,21 @@ export const registerUserController = asyncHandler(async (req, res) => {
 })
 
 export const verifyEmailController = asyncHandler(async (req, res) => {
-    const { token: unhashedToken } = req.params;
+    const { token } = req.params;
+    // const loginUrl = `${env.FRONTEND_URL}/login`;
 
-    const verifiedUser = await verifyEmailService(unhashedToken);
+    const verifiedUser = await verifyEmailService(token);
 
-    return res.status(200)
-        .json(new ApiResponse(200, "User verified successfully. Please login to continue.",
-            { user: verifiedUser }
-        ))
-})
-
+    return res
+        .status(200)
+        .json(
+            new ApiResponse(
+                200,
+                "Email verified successfully. Please log in to continue.",
+                { user: verifiedUser }
+            )
+    );
+});
 // without testing
 export const resendVerificationEmailController = asyncHandler(async (req, res) => {
     const { email } = req.body;

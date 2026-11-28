@@ -33,6 +33,15 @@ export const Navbar = ({open,setOpen}) => {
           <ThemeToggle />
 
           <Link
+            to="/register"
+            className="hidden rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25
+              transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95
+              focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+              focus-visible:ring-offset-white dark:focus-visible:ring-offset-slate-900 sm:inline-flex"
+          >
+            Sign up
+          </Link>
+          <Link
             to="/write"
             className="hidden rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white shadow-md shadow-blue-600/25
               transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30 active:scale-95
@@ -96,6 +105,15 @@ export const Navbar = ({open,setOpen}) => {
                 </NavLink>
               </li>
             ))}
+            <li className="pt-2 sm:hidden">
+              <Link
+                to="/write"
+                tabIndex={open ? 0 : -1}
+                className="block rounded-xl bg-blue-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
+              >
+                Sign up
+              </Link>
+            </li>
             <li className="pt-2 sm:hidden">
               <Link
                 to="/write"

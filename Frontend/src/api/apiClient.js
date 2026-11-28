@@ -6,16 +6,31 @@ const api = axios.create({
   withCredentials: true,
 });
 
+
+const WRITE_METHODS = ["post", "put", "patch", "delete"];
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const method = response.config.method?.toLowerCase();
+    const message = response.data?.message;
+    if (message && WRITE_METHODS.includes(method) && !response.config.silent) {
+      toast.success(message);
+    }
+
+    return response;
+  },
   (error) => {
     if (axios.isCancel(error)) {
       return Promise.reject(error);
     }
 
-    toast.error(
-      response?.message
-    );
+    const message =
+      error.response?.data?.message ||
+      error.message ||
+      "Something went wrong";
+
+    if (!error.config?.silent) {
+      toast.error(message);
+    }
 
     return Promise.reject(error);
   }

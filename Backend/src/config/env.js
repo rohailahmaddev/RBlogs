@@ -109,6 +109,15 @@ const envSchema = z.object({
     .string()
     .min(1, "CLOUDINARY_API_SECRET is required"),
 
+  // resend email
+  EMAIL_FROM: z
+  .string()
+  .min(1,"Resend email require sender mail"),
+
+  RESEND_API_KEY: z
+  .string()
+  .min(1,"Resend api key require."),
+
   ADMIN_EMAIL: z
     .string()
     .trim()
@@ -118,7 +127,10 @@ const envSchema = z.object({
 
   ADMIN_PASSWORD: z
     .string()
-    .min(4, "Password must be 4 digits long.")
+    .min(4, "Password must be 4 digits long."),
+
+  FRONTEND_URL: z
+    .url()
 });
 
 const parsed = envSchema.safeParse(process.env);

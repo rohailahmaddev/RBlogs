@@ -15,3 +15,22 @@ export const getBlogCategories = async(options={}) => {
 
     return res.data.data;
 }
+
+export const registerUser = async(form) => {
+    const res = await api.post(
+      "/users/register",
+      {
+        name: form.name.trim(),
+        username: form.username,
+        email: form.email,
+        password: form.password,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        withCredentials: true,
+      }
+    );
+    return res.data;
+}

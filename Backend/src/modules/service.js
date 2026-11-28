@@ -1,7 +1,7 @@
 import crypto from "crypto"
 import { env } from "../config/env.js";
 import fs from "node:fs/promises";
-import { sendFogotPasswordEmail, sendVerificationEmail } from "../infrastructure/email/email.services.js";
+import { sendForgotPasswordEmail, sendVerificationEmail } from "../infrastructure/email/email.services.js";
 import { deleteFromCloudinary, uploadOnCloudinary } from "../infrastructure/storage/cloudinary.storage.js";
 import { ApiError } from "../utils/ApiError.js";
 import { comparePassword, createSlug, extractText, generateExcerpt, getAccessAndRefreshToken, getErrorMessage, hashPassword, hashToken, isDuplicateError } from "../utils/helper.js";
@@ -9,7 +9,6 @@ import { getTemporaryToken } from "../utils/jwt.js";
 import { ROLES, SELF_REGISTER_ROLES } from "../utils/contants.js";
 import { clearForgotPasswordToken, createBlogs, createUser, deleteBlogPost, getAllCategories, getBlogById, getBlogs, getCategory, getRelatedPosts, getUserByEmailRepo, getUserByResetPasswordToken, logoutUser, updateBlogById, updateForgotPasswordToken, updateUserPasswordById, updateVerificationEmailTokenRepo, verifyEmailRepo } from "./repository.js";
 import { getPlainText, getReadTime, sanitizeContent } from "../utils/sanitizeContent.js";
-import { get } from "node:http";
 
 const sendEmailService = async (user, req) => {
     const { unHashedToken, hashedToken, tokenExpiry } = getTemporaryToken()
@@ -101,36 +100,27 @@ export const userRegisterService = async ({
 const VERIFY_FAILED_MESSAGE = "Invalid user or verification time is over. Please request a new verification email.";
 
 export const verifyEmailService = async (unhashedToken) => {
+    const token = unhashedToken?.trim();
 
-    if (unhashedToken.trim() === '') {
-        throw new ApiError(400, "Token is not present. Please resend verification email")
+    if (!token) {
+        throw new ApiError(
+            400,
+            "Verification token is missing. Please request a new verification email."
+        );
     }
 
-    const hashedToken = hashToken(unhashedToken)
+    const hashedToken = hashToken(token);
+    const user = await verifyEmailRepo(hashedToken);
 
-    let result;
-    try {
-
-        result = await verifyEmailRepo(hashedToken)
-
-    } catch (error) {
-
-        console.error("verifyEmailService failed:", error);
-        throw new ApiError(500, `Something went wrong.}`)
+    if (!user) {
+        throw new ApiError(400, VERIFY_FAILED_MESSAGE);
     }
 
-
-    if (!result) {
-        throw new ApiError(400, VERIFY_FAILED_MESSAGE)
-    }
-
-    const verifiedUser = {
-        id: result.id,
-        name: result.name,
-        email: result.email,
-    }
-
-    return verifiedUser;
+    return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+    };
 }
 
 export const resendVerificationEmailService = async (email, req) => {
@@ -246,7 +236,7 @@ export const forgotPasswordService = async (email, req) => {
     }
 
     try {
-        await sendFogotPasswordEmail(user, req, unHashedToken);
+        await sendForgotPasswordEmail(user, req, unHashedToken);
     } catch (error) {
         // Remove the token that the user never received.
         try {
