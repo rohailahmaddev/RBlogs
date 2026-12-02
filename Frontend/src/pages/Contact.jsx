@@ -1,5 +1,7 @@
+import ContactComp from "../components/ui/Contact"
+
 export const Contact = () => {
     return (
-        <h1>Contact</h1>
+        <ContactComp/>
     )
 }

@@ -1,5 +1,7 @@
+import AboutComp from "../components/ui/About"
+
 export const About = () => {
     return (
-        <h1>About</h1>
+        <AboutComp/>
     )
 }

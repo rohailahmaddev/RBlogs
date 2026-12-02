@@ -92,7 +92,7 @@ export const userRegisterService = async ({
         role
     };
 
-    await sendVerificationEmail(insertedUser, req, unHashedToken);
+    // await sendVerificationEmail(insertedUser, req, unHashedToken);
 
     return insertedUser;
 }

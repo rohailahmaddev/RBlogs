@@ -87,7 +87,7 @@ export default function RegisterComp() {
           <RoleField value={form.role} onChange={onChange} error={errors.role} />
           <Field
             id="name" name="name" label="Full name" icon={UserIcon}
-            placeholder="Rohail Ahmed" autoComplete="name"
+            placeholder="Hammad Rao" autoComplete="name"
             value={form.name} onChange={onChange} error={errors.name}
           />
           {/* <Field
